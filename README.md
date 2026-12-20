@@ -26,6 +26,11 @@ npm run lint
 npm run typecheck
 ```
 
+With the local server running, install the Playwright browser once with
+`npx playwright install chromium`, then run `npm run verify:ui`. Set
+`PORTFOLIO_URL` for a non-default port or `PORTFOLIO_SCREENSHOTS=1` to save
+screenshots under `artifacts/ui/` instead of updating the tracked examples.
+
 ### 4. Production Build
 ```bash
 npm run build

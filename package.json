@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "verify:ui": "node scripts/verify-ui.mjs",
     "hero": "python3 scripts/build-hero-assets.py"
   },
   "dependencies": {
