@@ -20,8 +20,8 @@ export default function App() {
         <Skills />
         <Work />
         <Experience />
-        <Contact />
       </main>
+      <Contact />
     </>
   );
 }
