@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PROFILE } from "@/lib/data";
 import { scrollToTarget } from "@/lib/scroll";
 import SectionHead from "../ui/SectionHead";
@@ -23,13 +23,19 @@ function BouncyLetter({ char }: { char: string }) {
 }
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const resetCopyStatus = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(resetCopyStatus.current), []);
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(PROFILE.email).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    });
+  const copyEmail = async () => {
+    window.clearTimeout(resetCopyStatus.current);
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed");
+    }
+    resetCopyStatus.current = window.setTimeout(() => setCopyStatus("idle"), 4000);
   };
 
   const line1 = "Let's build";
@@ -93,11 +99,12 @@ export default function Contact() {
               className="chip copy-chip"
               aria-label="Copy email address"
             >
-              {copied ? "Copied ✓" : "Copy"}
+              {copyStatus === "copied" ? "Copied ✓" : copyStatus === "failed" ? "Could not copy" : "Copy"}
             </button>
           </div>
           <div aria-live="polite" className="sr-only">
-            {copied ? "Email address copied to clipboard" : ""}
+            {copyStatus === "copied" ? "Email address copied to clipboard" :
+              copyStatus === "failed" ? "Could not access the clipboard. You can select the email address and copy it manually." : ""}
           </div>
         </div>
 
