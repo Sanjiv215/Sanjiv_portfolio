@@ -10,7 +10,7 @@ Built with Next.js 15 App Router, React 19, TypeScript, Tailwind CSS 4, and Leni
 
 ### 1. Install dependencies
 ```bash
-npm install
+npm ci
 ```
 
 ### 2. Run local development server
@@ -19,7 +19,14 @@ npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 3. Production Build
+### 3. Local checks
+
+```bash
+npm run lint
+npm run typecheck
+```
+
+### 4. Production Build
 ```bash
 npm run build
 npm run start

@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "hero": "python3 scripts/build-hero-assets.py"
   },
   "dependencies": {
