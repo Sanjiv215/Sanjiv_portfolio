@@ -24,7 +24,10 @@ export default function Navigation() {
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
     addEventListener("scroll", onScroll, { passive: true });
-    return () => removeEventListener("scroll", onScroll);
+    return () => {
+      removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   useEffect(() => {
@@ -54,6 +57,9 @@ export default function Navigation() {
   useEffect(() => {
     if (!open) return;
     const btn = menuBtn.current;
+    const mobile = window.matchMedia("(max-width: 820px)");
+    const onViewportChange = () => { if (!mobile.matches) setOpen(false); };
+    mobile.addEventListener("change", onViewportChange);
     lockScroll(true);
     firstLink.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -61,7 +67,8 @@ export default function Navigation() {
     return () => {
       lockScroll(false);
       removeEventListener("keydown", onKey);
-      btn?.focus();
+      mobile.removeEventListener("change", onViewportChange);
+      if (mobile.matches) btn?.focus();
     };
   }, [open]);
 
