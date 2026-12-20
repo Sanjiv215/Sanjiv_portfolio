@@ -6,5 +6,5 @@ const compat = new FlatCompat({ baseDirectory: dirname(fileURLToPath(import.meta
 
 export default [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
-  { ignores: [".next/**", "node_modules/**", ".venv/**"] },
+  { ignores: [".next/**", "node_modules/**", ".venv/**", "out/**", "next-env.d.ts"] },
 ];
