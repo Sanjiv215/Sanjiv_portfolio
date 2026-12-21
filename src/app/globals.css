@@ -165,7 +165,7 @@
   }
 
   /* Reveal-on-scroll, toggled once by RevealObserver */
-  .rv {
+  .reveal-ready .rv {
     opacity: 0;
     transform: translateY(24px);
     transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
@@ -177,15 +177,17 @@
   }
   .rv-mask > * {
     display: block;
+  }
+  .reveal-ready .rv-mask > * {
     transform: translateY(105%);
     transition: transform 1s var(--ease);
     transition-delay: calc(var(--i, 0) * 80ms);
   }
-  .rv.is-in {
+  .reveal-ready .rv.is-in {
     opacity: 1;
     transform: none;
   }
-  .rv-mask.is-in > * {
+  .reveal-ready .rv-mask.is-in > * {
     transform: none;
   }
 }
@@ -199,8 +201,8 @@
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
-  .rv,
-  .rv-mask > * {
+  .reveal-ready .rv,
+  .reveal-ready .rv-mask > * {
     opacity: 1;
     transform: none;
   }
