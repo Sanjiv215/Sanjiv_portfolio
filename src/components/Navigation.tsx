@@ -31,6 +31,7 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
         if (e.isIntersecting) setActive(e.target.id === "top" ? null : e.target.id);

@@ -89,6 +89,7 @@ export default function Hero() {
     const video = videoRef.current;
     if (!heroEl || !video) return;
 
+    if (typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.intersectionRatio >= 0.35) {
