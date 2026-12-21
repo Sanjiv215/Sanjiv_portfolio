@@ -73,6 +73,20 @@
 }
 
 @layer components {
+  .skip-link {
+    position: fixed;
+    z-index: 60;
+    top: 12px;
+    left: var(--gutter);
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: var(--paper);
+    background: var(--ink);
+    transform: translateY(calc(-100% - 20px));
+  }
+  .skip-link:focus {
+    transform: none;
+  }
   .wrap {
     width: 100%;
     max-width: calc(1320px + 2 * var(--gutter));
