@@ -65,7 +65,7 @@ export default function Skills() {
       <div className="skills-layout mt-10">
         {/* Periodic Grid */}
         <div className="skills-grid-container rv" style={{ "--i": 2 } as React.CSSProperties}>
-          <div className="periodic-grid" role="grid" aria-label="Skills periodic table">
+          <div className="periodic-grid" role="group" aria-label="Skills periodic table">
             {ALL_SKILLS.map((skill) => {
               const isMatch = activeFamily === "All" || skill.family === activeFamily;
               const isCurrent = selectedSkill.name === skill.name;
@@ -80,6 +80,7 @@ export default function Skills() {
                   onMouseEnter={() => setSelectedSkill(skill)}
                   onFocus={() => setSelectedSkill(skill)}
                   onClick={() => setSelectedSkill(skill)}
+                  aria-pressed={isCurrent}
                   aria-label={`${skill.name} (${skill.symbol}), ${skill.family}`}
                 >
                   <span className="element-num">{String(skill.atomicNumber).padStart(2, "0")}</span>
