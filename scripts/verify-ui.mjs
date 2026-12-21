@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 const baseUrl = process.env.PORTFOLIO_URL ?? "http://localhost:3000";
@@ -62,6 +63,7 @@ async function main() {
       });
       await page.close();
     }
+    await verifyAccessibleFallbacks(browser);
   } finally {
     await browser.close();
   }
@@ -69,6 +71,65 @@ async function main() {
   if (results.some(({ isNoOverflow, consoleErrors }) => !isNoOverflow || consoleErrors.length)) {
     process.exitCode = 1;
   }
+}
+
+async function verifyAccessibleFallbacks(browser) {
+  const desktop = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+  try {
+    await desktop.goto(baseUrl);
+    await desktop.locator("html.reveal-ready").waitFor();
+    await desktop.keyboard.press("Tab");
+    assert.equal(await desktop.locator(":focus").textContent(), "Skip to main content");
+    await desktop.keyboard.press("Enter");
+    assert.equal(new URL(desktop.url()).hash, "#main-content");
+    assert.equal(await desktop.locator(":focus").getAttribute("id"), "main-content");
+
+    const closed = desktop.locator(".work-panel.is-closed").first();
+    assert.equal(await closed.locator(".panel-content").getAttribute("inert"), "");
+    const projectLink = closed.locator(".panel-content a");
+    assert.equal(await projectLink.evaluate((link) => {
+      link.focus();
+      return document.activeElement === link;
+    }), false);
+    const panelId = await closed.getAttribute("aria-label");
+    await closed.focus();
+    const opened = desktop.getByRole("region", { name: panelId, exact: true });
+    assert.equal(await opened.locator(".panel-content").getAttribute("inert"), null);
+    await opened.getByRole("link").focus();
+    assert.equal(await desktop.locator(":focus").getAttribute("target"), "_blank");
+
+    const skills = desktop.getByRole("group", { name: "Skills periodic table" });
+    await skills.getByRole("button").nth(1).focus();
+    assert.equal(await skills.getByRole("button", { pressed: true }).count(), 1);
+    assert.equal(await skills.getByRole("button").nth(1).getAttribute("aria-pressed"), "true");
+    assert.equal(await desktop.getByRole("heading", { level: 2, name: "Let's build something together." }).count(), 1);
+  } finally {
+    await desktop.close();
+  }
+
+  const withoutObserver = await browser.newPage();
+  try {
+    await withoutObserver.addInitScript(() => { window.IntersectionObserver = undefined; });
+    const errors = [];
+    withoutObserver.on("pageerror", (error) => errors.push(error.message));
+    await withoutObserver.goto(baseUrl);
+    await withoutObserver.getByRole("button", { name: /intro video/ }).waitFor();
+    assert.equal(await withoutObserver.locator(".hero-title > span").evaluate((element) => getComputedStyle(element).transform), "none");
+    assert.equal(await withoutObserver.locator(".hero-summary").evaluate((element) => getComputedStyle(element).opacity), "1");
+    assert.deepEqual(errors, []);
+  } finally {
+    await withoutObserver.close();
+  }
+
+  const withoutScripts = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await withoutScripts.goto(baseUrl);
+    assert.equal(await withoutScripts.locator(".hero-title > span").evaluate((element) => getComputedStyle(element).transform), "none");
+    assert.equal(await withoutScripts.locator(".hero-summary").evaluate((element) => getComputedStyle(element).opacity), "1");
+  } finally {
+    await withoutScripts.close();
+  }
+  console.log("Accessibility checks passed: keyboard skip, project and skill controls, contact heading, no-observer and no-JavaScript content.");
 }
 
 main().catch((e) => {
