@@ -125,7 +125,7 @@ export default function Work() {
               </div>
 
               {/* Expanded Full View */}
-              <div className="panel-content" aria-hidden={!isOpen}>
+              <div className="panel-content" inert={!isOpen}>
                 <div className="panel-left">
                   <div className="panel-meta">
                     <span className="tag font-mono text-xs">{proj.index} — {proj.kicker}</span>
