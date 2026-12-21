@@ -53,16 +53,17 @@ export default function Contact() {
 
       <div className="contact-hero mt-12">
         <h2 className="contact-huge-heading">
-          <div className="char-row">
+          <span className="sr-only">{line1} {line2}</span>
+          <span className="char-row" aria-hidden="true">
             {line1.split("").map((c, i) => (
               <BouncyLetter key={i} char={c} />
             ))}
-          </div>
-          <div className="char-row serif">
+          </span>
+          <span className="char-row serif" aria-hidden="true">
             {line2.split("").map((c, i) => (
               <BouncyLetter key={i} char={c} />
             ))}
-          </div>
+          </span>
         </h2>
 
         {/* Circular Spinning Say Hello Badge */}
