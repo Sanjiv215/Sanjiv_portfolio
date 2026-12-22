@@ -109,6 +109,14 @@ async function verifyAccessibleFallbacks(browser) {
     await skills.getByRole("button").nth(1).focus();
     assert.equal(await skills.getByRole("button", { pressed: true }).count(), 1);
     assert.equal(await skills.getByRole("button").nth(1).getAttribute("aria-pressed"), "true");
+    const filter = desktop.locator(".skills-filters button").last();
+    const family = await filter.textContent();
+    await filter.click();
+    const selected = skills.getByRole("button", { pressed: true });
+    assert.equal(await selected.count(), 1);
+    assert.ok((await selected.getAttribute("aria-label")).endsWith(", " + family));
+    assert.ok(await skills.locator("button:disabled").count() > 0);
+    assert.equal(await selected.isEnabled(), true);
     assert.equal(await desktop.getByRole("heading", { level: 2, name: "Let's build something together." }).count(), 1);
   } finally {
     await desktop.close();

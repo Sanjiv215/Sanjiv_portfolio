@@ -55,7 +55,13 @@ export default function Skills() {
             type="button"
             className="chip"
             aria-pressed={activeFamily === fam}
-            onClick={() => setActiveFamily(fam)}
+            onClick={() => {
+              setActiveFamily(fam);
+              if (fam !== "All" && selectedSkill.family !== fam) {
+                const firstMatch = ALL_SKILLS.find((skill) => skill.family === fam);
+                if (firstMatch) setSelectedSkill(firstMatch);
+              }
+            }}
           >
             {fam}
           </button>
@@ -80,6 +86,7 @@ export default function Skills() {
                   onMouseEnter={() => setSelectedSkill(skill)}
                   onFocus={() => setSelectedSkill(skill)}
                   onClick={() => setSelectedSkill(skill)}
+                  disabled={!isMatch}
                   aria-pressed={isCurrent}
                   aria-label={`${skill.name} (${skill.symbol}), ${skill.family}`}
                 >
