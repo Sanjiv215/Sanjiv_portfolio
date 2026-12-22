@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { PROFILE } from "@/lib/data";
-import { scrollToTarget } from "@/lib/scroll";
 import SectionHead from "../ui/SectionHead";
 
 function BouncyLetter({ char }: { char: string }) {
@@ -138,13 +137,12 @@ export default function Contact() {
         <p className="text-xs text-mute font-mono">
           © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
         </p>
-        <button
-          type="button"
-          onClick={() => scrollToTarget("#top")}
+        <a
+          href="#top"
           className="text-xs font-mono uppercase text-ink underline hover:text-mute"
         >
           Back to top ↑
-        </button>
+        </a>
         <p className="text-xs text-mute font-mono">
           Built with Next.js 15
         </p>

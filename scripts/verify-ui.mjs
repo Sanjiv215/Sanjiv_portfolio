@@ -149,6 +149,10 @@ async function verifyAccessibleFallbacks(browser) {
   const withoutScripts = await browser.newPage({ javaScriptEnabled: false });
   try {
     await withoutScripts.goto(baseUrl);
+    const backToTop = withoutScripts.getByRole("link", { name: "Back to top ↑" });
+    assert.equal(await backToTop.getAttribute("href"), "#top");
+    await backToTop.click();
+    assert.equal(new URL(withoutScripts.url()).hash, "#top");
     assert.equal(await withoutScripts.locator(".hero-title > span").evaluate((element) => getComputedStyle(element).transform), "none");
     assert.equal(await withoutScripts.locator(".hero-summary").evaluate((element) => getComputedStyle(element).opacity), "1");
   } finally {
