@@ -114,6 +114,24 @@ async function verifyAccessibleFallbacks(browser) {
     await desktop.close();
   }
 
+  const mobileMenu = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
+  try {
+    await mobileMenu.goto(baseUrl);
+    const toggle = mobileMenu.getByRole("button", { name: "Menu", exact: true });
+    await toggle.click();
+    const menuLinks = mobileMenu.locator("#site-menu a");
+    await menuLinks.first().focus();
+    await mobileMenu.keyboard.press("Shift+Tab");
+    assert.equal(await mobileMenu.locator(":focus").textContent(), "Close");
+    await mobileMenu.keyboard.press("Tab");
+    assert.equal(await menuLinks.first().evaluate((el) => el === document.activeElement), true);
+    await mobileMenu.keyboard.press("Escape");
+    assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+    assert.equal(await toggle.evaluate((el) => el === document.activeElement), true);
+  } finally {
+    await mobileMenu.close();
+  }
+
   const withoutObserver = await browser.newPage();
   try {
     await withoutObserver.addInitScript(() => { window.IntersectionObserver = undefined; });

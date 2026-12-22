@@ -63,7 +63,22 @@ export default function Navigation() {
     mobile.addEventListener("change", onViewportChange);
     lockScroll(true);
     firstLink.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const menuLinks = [...document.querySelectorAll<HTMLAnchorElement>("#site-menu a")];
+      const controls = [...menuLinks, ...(btn ? [btn] : [])];
+      if (!controls.length) return;
+      const index = controls.findIndex((control) => control === document.activeElement);
+      const next = index < 0
+        ? (e.shiftKey ? controls.length - 1 : 0)
+        : (index + (e.shiftKey ? -1 : 1) + controls.length) % controls.length;
+      e.preventDefault();
+      controls[next].focus();
+    };
     addEventListener("keydown", onKey);
     return () => {
       lockScroll(false);
