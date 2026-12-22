@@ -11,6 +11,7 @@ export default function About() {
 
   // Physics for damped pendulum swing
   useEffect(() => {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let angle = 0;
     let velocity = 0;
     let lastX = 0;
@@ -50,10 +51,23 @@ export default function About() {
       animId = requestAnimationFrame(loop);
     };
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    animId = requestAnimationFrame(loop);
+    const syncMotion = () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      cancelAnimationFrame(animId);
+      if (motionPreference.matches) {
+        if (lanyardRef.current) lanyardRef.current.style.transform = "";
+        angle = velocity = 0;
+        return;
+      }
+      lastTime = performance.now();
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      animId = requestAnimationFrame(loop);
+    };
+    syncMotion();
+    motionPreference.addEventListener("change", syncMotion);
 
     return () => {
+      motionPreference.removeEventListener("change", syncMotion);
       window.removeEventListener("pointermove", onPointerMove);
       cancelAnimationFrame(animId);
     };

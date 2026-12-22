@@ -78,6 +78,13 @@ async function verifyAccessibleFallbacks(browser) {
   try {
     await desktop.goto(baseUrl);
     await desktop.locator("html.reveal-ready").waitFor();
+    const lanyard = desktop.locator(".lanyard-assembly");
+    await desktop.mouse.move(200, 200);
+    assert.equal(await lanyard.evaluate((el) => el.style.transform), "");
+    await desktop.emulateMedia({ reducedMotion: "no-preference" });
+    await desktop.waitForFunction(() => document.querySelector(".lanyard-assembly")?.style.transform.startsWith("rotate"));
+    await desktop.emulateMedia({ reducedMotion: "reduce" });
+    await desktop.waitForFunction(() => document.querySelector(".lanyard-assembly")?.style.transform === "");
     await desktop.keyboard.press("Tab");
     assert.equal(await desktop.locator(":focus").textContent(), "Skip to main content");
     await desktop.keyboard.press("Enter");
