@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { PROFILE } from "@/lib/data";
-import { scrollToTarget } from "@/lib/scroll";
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -120,24 +119,12 @@ export default function Hero() {
           </p>
 
           <div className="hero-actions rv" style={{ "--i": 4 } as React.CSSProperties}>
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTarget("#work");
-              }}
-              className="btn btn-primary"
-            >
+            <a href="#work" className="btn btn-primary">
               Explore work
-            </button>
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTarget("#contact");
-              }}
-              className="btn"
-            >
+            </a>
+            <a href="#contact" className="btn">
               Let&apos;s talk
-            </button>
+            </a>
             <a
               href={PROFILE.resume}
               download="Sanjiv_Prasad_Resume.pdf"
