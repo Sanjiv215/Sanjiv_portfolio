@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PROFILE } from "@/lib/data";
 import { scrollToTarget } from "@/lib/scroll";
 
@@ -9,78 +9,12 @@ export default function Hero() {
   const [isMuted, setIsMuted] = useState(true);
   const [needsUnlock, setNeedsUnlock] = useState(true);
 
-  const enableAudio = useCallback(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    video.muted = false;
-    video.volume = 1.0;
-    video
-      .play()
-      .then(() => {
-        setIsMuted(false);
-        setNeedsUnlock(false);
-      })
-      .catch(() => {});
-  }, []);
-
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-
-    video.volume = 1.0;
-
-    // Start video playback immediately (muted to guarantee autoplay starts on mobile)
     video.muted = true;
+    video.volume = 1.0;
     video.play().catch(() => {});
-
-    // Try unmuting immediately in case autoplay with audio is allowed by browser
-    video.muted = false;
-    video
-      .play()
-      .then(() => {
-        setIsMuted(false);
-        setNeedsUnlock(false);
-      })
-      .catch(() => {
-        // Autoplay with sound blocked -> fallback to muted until user interaction
-        video.muted = true;
-        video.play().catch(() => {});
-        setIsMuted(true);
-        setNeedsUnlock(true);
-      });
-
-    // Handle user interaction to unlock audio reliably
-    const handleInteraction = () => {
-      const v = videoRef.current;
-      if (!v) return;
-      v.muted = false;
-      v.volume = 1.0;
-      v.play()
-        .then(() => {
-          setIsMuted(false);
-          setNeedsUnlock(false);
-          removeListeners();
-        })
-        .catch(() => {});
-    };
-
-    const events = ["click", "touchstart", "touchend", "pointerdown", "pointerup", "keydown"];
-    const removeListeners = () => {
-      events.forEach((evt) => {
-        window.removeEventListener(evt, handleInteraction);
-        document.removeEventListener(evt, handleInteraction);
-      });
-    };
-
-    events.forEach((evt) => {
-      window.addEventListener(evt, handleInteraction, { passive: true });
-      document.addEventListener(evt, handleInteraction, { passive: true });
-    });
-
-    return () => {
-      removeListeners();
-    };
   }, []);
 
   // IntersectionObserver: pause video when < 35% visible
@@ -119,7 +53,10 @@ export default function Hero() {
           setIsMuted(false);
           setNeedsUnlock(false);
         })
-        .catch(() => {});
+        .catch(() => {
+          video.muted = true;
+          setIsMuted(true);
+        });
     } else {
       video.muted = true;
       setIsMuted(true);
@@ -131,9 +68,6 @@ export default function Hero() {
       id="top"
       ref={heroRef}
       className="hero-section"
-      onClick={() => {
-        if (isMuted) enableAudio();
-      }}
     >
       <div className="hero-ghost" aria-hidden="true">
         {PROFILE.firstName.toUpperCase()}

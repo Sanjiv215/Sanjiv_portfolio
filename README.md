@@ -45,7 +45,7 @@ All data is strictly derived from [`public/resume.pdf`](public/resume.pdf) and c
 
 | Section | Description | Key Features |
 |---|---|---|
-| **00 — Hero** | Role introduction | Multiply-blended seamless video loop, ghost uppercase backdrop typography, unlockable continuous voice intro, audio control toggle with ping indicator. |
+| **00 — Hero** | Role introduction | Multiply-blended seamless video loop, ghost uppercase backdrop typography, opt-in voice intro, audio control toggle with ping indicator. |
 | **01 — About** | Biography & developer ID | 3-column overview, interactive hanging ID badge with physical damped pendulum swing and 3D flip card, quick facts. |
 | **02 — Skills** | "Periodic table of my stack" | 8-column elemental grid with atomic numbers and 2-letter symbols, family filters, diagonal wave entrance, sticky 150px logo pop inspector. |
 | **03 — Work** | Selected projects | Expanding side-by-side accordion gallery (Vigilo, PySentra, SmartBuy-AI, ERP Portal, Portfolio) with illustrative grayscale mini-UIs. |

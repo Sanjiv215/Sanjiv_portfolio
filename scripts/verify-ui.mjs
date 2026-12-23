@@ -78,6 +78,11 @@ async function verifyAccessibleFallbacks(browser) {
   try {
     await desktop.goto(baseUrl);
     await desktop.locator("html.reveal-ready").waitFor();
+    const intro = desktop.locator("video.hero-video");
+    assert.equal(await intro.evaluate((video) => video.muted), true);
+    await desktop.locator(".hero-title").dispatchEvent("click");
+    assert.equal(await intro.evaluate((video) => video.muted), true);
+    assert.equal(await desktop.getByRole("button", { name: "Unmute intro video" }).count(), 1);
     const lanyard = desktop.locator(".lanyard-assembly");
     await desktop.mouse.move(200, 200);
     assert.equal(await lanyard.evaluate((el) => el.style.transform), "");
