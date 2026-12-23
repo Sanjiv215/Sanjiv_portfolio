@@ -76,7 +76,7 @@ export default function About() {
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      setFlipped((f) => !f);
+      if (!e.repeat) setFlipped((f) => !f);
     }
   };
 
@@ -150,6 +150,7 @@ export default function About() {
                 tabIndex={0}
                 role="button"
                 aria-label="Interactive Developer ID Card. Press Space or Enter to flip."
+                aria-pressed={flipped}
                 onKeyDown={handleKeyDown}
                 onClick={() => setFlipped((f) => !f)}
               >

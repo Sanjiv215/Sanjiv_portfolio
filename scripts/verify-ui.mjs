@@ -95,6 +95,15 @@ async function verifyAccessibleFallbacks(browser) {
     await desktop.keyboard.press("Enter");
     assert.equal(new URL(desktop.url()).hash, "#main-content");
     assert.equal(await desktop.locator(":focus").getAttribute("id"), "main-content");
+    const idCard = desktop.getByRole("button", { name: /Interactive Developer ID Card/ });
+    await idCard.focus();
+    assert.equal(await idCard.getAttribute("aria-pressed"), "false");
+    await desktop.keyboard.press("Enter");
+    assert.equal(await idCard.getAttribute("aria-pressed"), "true");
+    await idCard.dispatchEvent("keydown", { key: "Enter", repeat: true });
+    assert.equal(await idCard.getAttribute("aria-pressed"), "true");
+    await desktop.keyboard.press("Space");
+    assert.equal(await idCard.getAttribute("aria-pressed"), "false");
 
     assert.equal(await desktop.locator(".panel-ui-card").getByText("Example scan result — not a security guarantee.").count(), 1);
     assert.equal(await desktop.getByText("Code Safety: 100%").count(), 0);
