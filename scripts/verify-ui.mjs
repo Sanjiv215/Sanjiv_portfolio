@@ -96,6 +96,8 @@ async function verifyAccessibleFallbacks(browser) {
     assert.equal(new URL(desktop.url()).hash, "#main-content");
     assert.equal(await desktop.locator(":focus").getAttribute("id"), "main-content");
 
+    assert.equal(await desktop.locator(".panel-ui-card").getByText("Example scan result — not a security guarantee.").count(), 1);
+    assert.equal(await desktop.getByText("Code Safety: 100%").count(), 0);
     const closed = desktop.locator(".work-panel.is-closed").first();
     assert.equal(await closed.locator(".panel-content").getAttribute("inert"), "");
     const projectLink = closed.locator(".panel-content a");

@@ -15,9 +15,9 @@ function IllustrativeUI({ id }: { id: string }) {
           <div className="mini-ui-term-body font-mono text-[11px] leading-relaxed">
             <p className="text-mute">$ vigilo scan --all</p>
             <p className="text-ink font-bold mt-1">[✓] AST Syntax Tree Generated</p>
-            <p className="text-ink font-bold">[✓] 14 Security Rules Checked</p>
+            <p className="text-ink font-bold">[✓] Security rules checked (example)</p>
             <div className="p-2 bg-[#f4f2ee] rounded mt-2 border border-line">
-              <span className="text-[10px] font-bold text-ink">RESULTS:</span> 0 Vulnerabilities Found. Code Safety: 100%.
+              <span className="text-[10px] font-bold text-ink">RESULTS:</span> Example scan result — not a security guarantee.
             </div>
           </div>
         </div>
@@ -33,7 +33,7 @@ function IllustrativeUI({ id }: { id: string }) {
             <p className="text-mute">$ pysentra monitor --realtime</p>
             <p className="text-ink font-bold mt-1">● Monitoring active file system</p>
             <p className="text-ink">[INFO] Continuous static analysis active</p>
-            <p className="text-mute">[METRICS] Memory: 42MB | Latency: 4ms</p>
+            <p className="text-mute">[METRICS] Example resource telemetry</p>
           </div>
         </div>
       );
@@ -61,16 +61,16 @@ function IllustrativeUI({ id }: { id: string }) {
         <div className="mini-ui-dashboard">
           <div className="mini-dash-head">
             <span className="text-xs font-bold font-mono">ERP METRICS</span>
-            <span className="text-[10px] chip py-0 h-5">Live</span>
+            <span className="text-[10px] chip py-0 h-5">Example</span>
           </div>
           <div className="mini-dash-grid">
             <div className="mini-stat-card">
               <span className="text-[10px] text-mute font-mono">OPERATIONS</span>
-              <span className="text-sm font-bold">99.4%</span>
+              <span className="text-sm font-bold">Sample</span>
             </div>
             <div className="mini-stat-card">
               <span className="text-[10px] text-mute font-mono">MODULES</span>
-              <span className="text-sm font-bold">12 Active</span>
+              <span className="text-sm font-bold">Sample</span>
             </div>
           </div>
         </div>
